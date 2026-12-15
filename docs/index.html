@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>دستیار کامپیوتر کابوکی</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"><img src="logo.png" alt="" width="38" height="38"></span>
+        <span class="brand-text">
+          <strong>دستیار کامپیوتر</strong>
+          <small>کابوکی دسکتاپ</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <span class="pill off" id="status-pill"><i class="dot"></i>در حال بررسی…</span>
+        <button type="button" class="btn ghost" id="open-access" aria-label="مرکز دسترسی سیستم" title="مرکز دسترسی سیستم">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 2.9 8.4 7 9.7 4.1-1.3 7-5.3 7-9.7V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>مرکز دسترسی</span>
+        </button>
+        <button type="button" class="btn ghost" id="new-chat" aria-label="گفتگوی جدید" title="گفتگوی جدید">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>گفتگوی جدید</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="page" id="page">
+      <section class="outside" id="outside" hidden>
+        <span class="outside-mark">K</span>
+        <h1>این صفحه فقط داخل کابوکی دسکتاپ کار می‌کند</h1>
+        <p>دستیار کامپیوتر برای اجرای کارها به پل محلی برنامه نیاز دارد. کابوکی دسکتاپ را در ویندوز باز کنید و از منوی Tray یا مرکز دسترسی، «دستیار کامپیوتر» را انتخاب کنید.</p>
+      </section>
+
+      <section class="chat" id="chat" hidden>
+        <div class="messages" id="messages" role="log" aria-live="polite" aria-label="گفتگو با دستیار کامپیوتر"></div>
+        <div class="scroll-anchor" id="scroll-anchor"></div>
+
+        <div class="dock">
+          <div class="progress" id="progress" hidden>
+            <div class="progress-head">
+              <span class="spinner" id="progress-spinner" aria-hidden="true"></span>
+              <strong id="progress-title">در حال انجام کار</strong>
+            </div>
+            <ul class="tool-list" id="tool-list"></ul>
+          </div>
+
+          <div class="approval" id="approval" hidden>
+            <div class="approval-body">
+              <span class="approval-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 4 3 20h18L12 4Z"/><path d="M12 10v4M12 17h.01"/></svg>
+              </span>
+              <div>
+                <strong id="approval-title">نیاز به تأیید شما</strong>
+                <p id="approval-summary">این کار فقط بعد از تأیید در پنجره محلی اجرا می‌شود.</p>
+              </div>
+            </div>
+            <button type="button" class="btn small" id="open-approval">باز کردن پنجره تأیید</button>
+          </div>
+
+          <div class="gate" id="gate" hidden>
+            <div>
+              <strong id="gate-title">برای شروع، دسترسی را کامل کنید</strong>
+              <p id="gate-text">دستیار کامپیوتر هنوز آماده نیست.</p>
+            </div>
+            <button type="button" class="btn primary" id="gate-action">باز کردن مرکز دسترسی</button>
+          </div>
+
+          <div class="hintbar" id="folder-hint" hidden>
+            <span>برای خواندن یا ذخیره فایل، دست‌کم یک پوشه مجاز لازم است. برنامه‌ها و کنترل صفحه بدون پوشه هم کار می‌کنند.</span>
+            <button type="button" class="link" id="folder-hint-action">مدیریت پوشه‌ها</button>
+          </div>
+
+          <div class="error-banner" id="error-banner" role="alert" hidden></div>
+
+          <form class="composer" id="composer" autocomplete="off">
+            <textarea id="input" rows="1" maxlength="8000" placeholder="چه کاری برایتان انجام دهم؟" aria-label="پیام به دستیار کامپیوتر"></textarea>
+            <button type="button" class="btn square cancel" id="cancel" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>
+              <span class="sr-only">توقف</span>
+            </button>
+            <button type="submit" class="btn square primary" id="send" aria-label="ارسال پیام">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 16-8-6 16-2.5-6.5L4 12Z"/></svg>
+            </button>
+          </form>
+          <p class="footnote">کارهای حساس فقط در پنجره محلی «مرکز دسترسی سیستم» تأیید می‌شوند. این صفحه هیچ دسترسی مستقیمی به کامپیوتر شما ندارد.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
