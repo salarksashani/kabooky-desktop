@@ -14,7 +14,7 @@
 آخرین نسخه: <https://github.com/salarksashani/kabooky-desktop/releases/latest>
 
 - **نصب‌کننده (توصیه‌شده):** [`Kabooky-Desktop-Setup-0.1.0-x64.exe`](https://github.com/salarksashani/kabooky-desktop/releases/download/desktop-v0.1.0/Kabooky-Desktop-Setup-0.1.0-x64.exe)
-- **نسخهٔ Portable:** [`Kabooky-Desktop-Portable-0.1.0-x64.exe`](https://github.com/salarksashani/kabooky-desktop/releases/download/desktop-v0.1.0/Kabooky-Desktop-Portable-0.1.0-x64.exe)
+- **نسخهٔ قابل حمل (ZIP):** [`Kabooky-Desktop-Portable-0.1.0-x64.zip`](https://github.com/salarksashani/kabooky-desktop/releases/download/desktop-v0.1.0/Kabooky-Desktop-Portable-0.1.0-x64.zip)
 - **اثر انگشت SHA-256:** `SHA256SUMS.txt` در همان Release
 
 فایل‌ها امضای دیجیتال ندارند؛ ویندوز SmartScreen ممکن است هشدار بدهد. فقط نسخه‌ای را نصب کنید که از همین مخزن گرفته‌اید و اثر انگشت آن را با `SHA256SUMS.txt` بررسی کنید.
