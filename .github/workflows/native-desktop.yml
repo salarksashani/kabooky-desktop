@@ -1,0 +1,94 @@
+name: Native desktop build (Windows + macOS)
+
+# The native source remains in the private salarksashani/kabooky repository. This public
+# workflow is a build bridge: it checks out one ref of that private repository with a
+# read-only deploy key kept in the KABOOKY_NATIVE_SOURCE_KEY secret, builds the native
+# apps and uploads the binaries. It never writes to the source repository.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Source ref in salarksashani/kabooky
+        required: false
+        default: feat/native-apps
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-desktop-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows x64 (C# + WinUI 3)
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: source/native/windows
+    steps:
+      - name: Checkout private source (read-only)
+        uses: actions/checkout@v4
+        with:
+          repository: salarksashani/kabooky
+          ref: ${{ inputs.ref || 'feat/native-apps' }}
+          ssh-key: ${{ secrets.KABOOKY_NATIVE_SOURCE_KEY }}
+          path: source
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Test core, build WinUI app and publish ZIP
+        shell: pwsh
+        run: ./scripts/ci-windows.ps1
+
+      - name: Upload Windows native app
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kabooky-Desktop-Native-win-x64
+          path: source/native/windows/artifacts/Kabooky-Desktop-Native-win-x64.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  macos:
+    name: macOS ${{ matrix.arch }} (Swift + SwiftUI)
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x86_64]
+    defaults:
+      run:
+        working-directory: source/native/macos
+    steps:
+      - name: Checkout private source (read-only)
+        uses: actions/checkout@v4
+        with:
+          repository: salarksashani/kabooky
+          ref: ${{ inputs.ref || 'feat/native-apps' }}
+          ssh-key: ${{ secrets.KABOOKY_NATIVE_SOURCE_KEY }}
+          path: source
+          persist-credentials: false
+
+      - name: Show toolchain
+        run: |
+          sw_vers
+          xcodebuild -version
+          swift --version
+
+      - name: Unit tests
+        run: swift test
+
+      - name: Build native macOS app (${{ matrix.arch }})
+        run: bash scripts/build-app.sh ${{ matrix.arch }}
+
+      - name: Upload macOS native app
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kabooky-Desktop-Native-macos-${{ matrix.arch }}
+          path: source/native/macos/artifacts/Kabooky-Desktop-Native-macos-${{ matrix.arch }}.zip
+          if-no-files-found: error
+          retention-days: 30
