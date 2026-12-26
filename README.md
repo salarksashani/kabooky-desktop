@@ -9,32 +9,20 @@
 
 کد منبع برنامه و کد کابوکی خصوصی است و در این مخزن قرار ندارد. هیچ کلید API، رمز یا دادهٔ مشتری در این مخزن ذخیره نمی‌شود.
 
-## نسخهٔ بومی (پیش‌نمایش)
+## دریافت و نصب
 
-نسخهٔ بازنویسی‌شده با پوستهٔ کاملاً بومی: **C# + WinUI 3** برای ویندوز و **Swift + SwiftUI** برای مک.
-پنل کابوکی داخل WebView2/WKWebView بارگذاری می‌شود و چت، تنظیمات عامل و مجوزها بومی هستند.
+همین نسخه از طریق صفحهٔ اول [app.kabooky.com](https://app.kabooky.com/) هم برای دانلود در دسترس است.
+نسخهٔ کامل کابوکی دسکتاپ: <https://github.com/salarksashani/kabooky-desktop/releases/latest>
 
-- **ویندوز ۱۰/۱۱ (x64، قابل حمل):** [`Kabooky-Desktop-Native-win-x64.zip`](https://github.com/salarksashani/kabooky-desktop/releases/download/native-v0.1.0/Kabooky-Desktop-Native-win-x64.zip) — ZIP را باز کنید و `Kabooky.Desktop.exe` را اجرا کنید (WebView2 Runtime لازم است).
-- **مک Intel (x86_64):** [`Kabooky-Desktop-Native-macos-x86_64.zip`](https://github.com/salarksashani/kabooky-desktop/releases/download/native-v0.1.0/Kabooky-Desktop-Native-macos-x86_64.zip)
-- **مک Apple Silicon (arm64):** به‌زودی به همین Release اضافه می‌شود.
-- **Release:** <https://github.com/salarksashani/kabooky-desktop/releases/tag/native-v0.1.0> · `SHA256SUMS.txt`
+**ویندوز ۱۰/۱۱ (x64)**
 
-این پیش‌نمایش ابزارهای فایل، برنامه‌ها، system info و shell اختیاری را دارد؛ ابزارهای Word/Excel و کنترل صفحه (فاز ۲)، پل WebView و نصب‌کنندهٔ Setup هنوز اضافه نشده‌اند. فایل‌ها امضای رسمی ندارند.
-
-## دریافت نسخهٔ Electron
-
-آخرین نسخهٔ Electron: <https://github.com/salarksashani/kabooky-desktop/releases/latest>
-
-**ویندوز**
-
-- **نصب‌کننده (توصیه‌شده):** [`Kabooky-Desktop-Setup-0.1.0-x64.exe`](https://github.com/salarksashani/kabooky-desktop/releases/download/desktop-v0.1.0/Kabooky-Desktop-Setup-0.1.0-x64.exe)
-- **نسخهٔ قابل حمل (ZIP):** [`Kabooky-Desktop-Portable-0.1.0-x64.zip`](https://github.com/salarksashani/kabooky-desktop/releases/download/desktop-v0.1.0/Kabooky-Desktop-Portable-0.1.0-x64.zip)
+- **نصب‌کننده (توصیه‌شده):** [`Kabooky-Desktop-Setup-0.1.0-x64.exe`](https://github.com/salarksashani/kabooky-desktop/releases/download/desktop-v0.1.0/Kabooky-Desktop-Setup-0.1.0-x64.exe) — فایل را اجرا کنید و مراحل نصب را دنبال کنید.
 
 **مک (macOS 13 یا بالاتر)**
 
-- **Intel (x64):** [`Kabooky-Desktop-0.1.0-x64.zip`](https://github.com/salarksashani/kabooky-desktop/releases/download/desktop-v0.1.0/Kabooky-Desktop-0.1.0-x64.zip)
-- **Apple Silicon (arm64):** [`Kabooky-Desktop-0.1.0-arm64.zip`](https://github.com/salarksashani/kabooky-desktop/releases/download/desktop-v0.1.0/Kabooky-Desktop-0.1.0-arm64.zip)
-- فایل‌های مک ZIP هستند و برنامهٔ `Kabooky Desktop.app` را در خود دارند؛ پس از باز کردن ZIP، برنامه را به Applications بکشید.
+- **Apple Silicon (arm64):** [`Kabooky-Desktop-0.1.0-arm64.dmg`](https://github.com/salarksashani/kabooky-desktop/releases/download/desktop-v0.1.0/Kabooky-Desktop-0.1.0-arm64.dmg)
+- **Intel (x64):** [`Kabooky-Desktop-0.1.0-x64.dmg`](https://github.com/salarksashani/kabooky-desktop/releases/download/desktop-v0.1.0/Kabooky-Desktop-0.1.0-x64.dmg)
+- فایل DMG را باز کنید و برنامهٔ `Kabooky Desktop` را به Applications بکشید. راهنمای کوتاه نصب داخل خود DMG هم قرار دارد.
 - **اثر انگشت SHA-256:** `SHA256SUMS.txt` در همان Release
 
 فایل‌ها امضای دیجیتال ندارند؛ ویندوز SmartScreen و macOS Gatekeeper ممکن است هشدار بدهند. فایل‌ها را فقط از همین مخزن دریافت کنید و اثر انگشت آن‌ها را با `SHA256SUMS.txt` بررسی کنید. برای مک، چون برنامه Notarized نیست، اولین اجرا را با راست‌کلیک → Open انجام دهید؛ اگر پیام «damaged» دیدید: `xattr -dr com.apple.quarantine "/Applications/Kabooky Desktop.app"`.
@@ -57,6 +45,10 @@
 - در مک، macOS برای دیدن صفحه «Screen Recording» و برای کنترل ماوس/کیبورد «Accessibility» می‌خواهد؛ این مجوزها فقط از System Settings داده می‌شوند.
 
 راهنمای کامل استفاده، ساخت، محدودیت‌ها و عیب‌یابی در مستندات بستهٔ تحویلی (ریپوی خصوصی) قرار دارد. خلاصهٔ فنی معماری در همین بسته تحویل داده شده است.
+
+## نسخهٔ آزمایشی بومی (پیش‌نمایش)
+
+نسخهٔ آزمایشیِ بازنویسی‌شده با پوستهٔ کاملاً بومی (**C# + WinUI 3** در ویندوز و **Swift + SwiftUI** در مک) برای توسعه‌دهندگان در [Release جداگانهٔ native-v0.1.0](https://github.com/salarksashani/kabooky-desktop/releases/tag/native-v0.1.0) موجود است. این پیش‌نمایش هنوز Word/Excel، کنترل صفحه و نصب‌کنندهٔ Setup/DMG ندارد و برای استفادهٔ عمومی توصیه نمی‌شود؛ نسخهٔ کامل و نصبی همان بخش «دریافت و نصب» بالا است.
 
 ## فایل‌های این مخزن
 
