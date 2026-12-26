@@ -5,27 +5,27 @@
 این مخزن فقط دو چیز عمومی را نگه می‌دارد:
 
 1. **صفحهٔ وب دستیار کامپیوتر** (در پوشهٔ `docs/`): <https://salarksashani.github.io/kabooky-desktop/>
-2. **فایل‌های نصبی ویندوز و مک** در بخش [Releases](https://github.com/salarksashani/kabooky-desktop/releases)
+2. **فایل‌های نصبی ویندوز و مک** در صفحهٔ [دانلود کابوکی دسکتاپ](https://app.kabooky.com/downloads/)
 
 کد منبع برنامه و کد کابوکی خصوصی است و در این مخزن قرار ندارد. هیچ کلید API، رمز یا دادهٔ مشتری در این مخزن ذخیره نمی‌شود.
 
 ## دریافت و نصب
 
-همین نسخه از طریق صفحهٔ اول [app.kabooky.com](https://app.kabooky.com/) هم برای دانلود در دسترس است.
-نسخهٔ کامل کابوکی دسکتاپ: <https://github.com/salarksashani/kabooky-desktop/releases/latest>
+دانلود مستقیم و راهنمای نصب از سایت کابوکی: <https://app.kabooky.com/downloads/>
+همین نسخه از طریق صفحهٔ اول [app.kabooky.com](https://app.kabooky.com/) هم در دسترس است.
 
 **ویندوز ۱۰/۱۱ (x64)**
 
-- **نصب‌کننده (توصیه‌شده):** [`Kabooky-Desktop-Setup-0.1.0-x64.exe`](https://github.com/salarksashani/kabooky-desktop/releases/download/desktop-v0.1.0/Kabooky-Desktop-Setup-0.1.0-x64.exe) — فایل را اجرا کنید و مراحل نصب را دنبال کنید.
+- **نصب‌کننده (توصیه‌شده):** [`Kabooky-Desktop-Setup-0.1.0-x64.exe`](https://app.kabooky.com/downloads/Kabooky-Desktop-Setup-0.1.0-x64.exe) — فایل را اجرا کنید و مراحل نصب را دنبال کنید.
 
 **مک (macOS 13 یا بالاتر)**
 
-- **Apple Silicon (arm64):** [`Kabooky-Desktop-0.1.0-arm64.dmg`](https://github.com/salarksashani/kabooky-desktop/releases/download/desktop-v0.1.0/Kabooky-Desktop-0.1.0-arm64.dmg)
-- **Intel (x64):** [`Kabooky-Desktop-0.1.0-x64.dmg`](https://github.com/salarksashani/kabooky-desktop/releases/download/desktop-v0.1.0/Kabooky-Desktop-0.1.0-x64.dmg)
+- **Apple Silicon (arm64):** [`Kabooky-Desktop-0.1.0-arm64.dmg`](https://app.kabooky.com/downloads/Kabooky-Desktop-0.1.0-arm64.dmg)
+- **Intel (x64):** [`Kabooky-Desktop-0.1.0-x64.dmg`](https://app.kabooky.com/downloads/Kabooky-Desktop-0.1.0-x64.dmg)
 - فایل DMG را باز کنید و برنامهٔ `Kabooky Desktop` را به Applications بکشید. راهنمای کوتاه نصب داخل خود DMG هم قرار دارد.
-- **اثر انگشت SHA-256:** `SHA256SUMS.txt` در همان Release
+- **اثر انگشت SHA-256:** [`SHA256SUMS.txt`](https://app.kabooky.com/downloads/SHA256SUMS.txt)
 
-فایل‌ها امضای دیجیتال ندارند؛ ویندوز SmartScreen و macOS Gatekeeper ممکن است هشدار بدهند. فایل‌ها را فقط از همین مخزن دریافت کنید و اثر انگشت آن‌ها را با `SHA256SUMS.txt` بررسی کنید. برای مک، چون برنامه Notarized نیست، اولین اجرا را با راست‌کلیک → Open انجام دهید؛ اگر پیام «damaged» دیدید: `xattr -dr com.apple.quarantine "/Applications/Kabooky Desktop.app"`.
+فایل‌ها امضای دیجیتال ندارند؛ ویندوز SmartScreen و macOS Gatekeeper ممکن است هشدار بدهند. فایل‌ها را فقط از صفحهٔ رسمی [دانلود کابوکی](https://app.kabooky.com/downloads/) دریافت کنید و اثر انگشت آن‌ها را با `SHA256SUMS.txt` بررسی کنید. برای مک، چون برنامه Notarized نیست، اولین اجرا را با راست‌کلیک → Open انجام دهید؛ اگر پیام «damaged» دیدید: `xattr -dr com.apple.quarantine "/Applications/Kabooky Desktop.app"`.
 
 ## صفحهٔ وب دستیار
 
@@ -45,10 +45,6 @@
 - در مک، macOS برای دیدن صفحه «Screen Recording» و برای کنترل ماوس/کیبورد «Accessibility» می‌خواهد؛ این مجوزها فقط از System Settings داده می‌شوند.
 
 راهنمای کامل استفاده، ساخت، محدودیت‌ها و عیب‌یابی در مستندات بستهٔ تحویلی (ریپوی خصوصی) قرار دارد. خلاصهٔ فنی معماری در همین بسته تحویل داده شده است.
-
-## نسخهٔ آزمایشی بومی (پیش‌نمایش)
-
-نسخهٔ آزمایشیِ بازنویسی‌شده با پوستهٔ کاملاً بومی (**C# + WinUI 3** در ویندوز و **Swift + SwiftUI** در مک) برای توسعه‌دهندگان در [Release جداگانهٔ native-v0.1.0](https://github.com/salarksashani/kabooky-desktop/releases/tag/native-v0.1.0) موجود است. این پیش‌نمایش هنوز Word/Excel، کنترل صفحه و نصب‌کنندهٔ Setup/DMG ندارد و برای استفادهٔ عمومی توصیه نمی‌شود؛ نسخهٔ کامل و نصبی همان بخش «دریافت و نصب» بالا است.
 
 ## فایل‌های این مخزن
 
