@@ -25,7 +25,7 @@
 - فایل DMG را باز کنید و برنامهٔ `Kabooky Desktop` را به Applications بکشید. راهنمای کوتاه نصب داخل خود DMG هم قرار دارد.
 - **اثر انگشت SHA-256:** [`SHA256SUMS.txt`](https://app.kabooky.com/downloads/SHA256SUMS.txt)
 
-فایل‌ها امضای دیجیتال ندارند؛ ویندوز SmartScreen و macOS Gatekeeper ممکن است هشدار بدهند. فایل‌ها را فقط از صفحهٔ رسمی [دانلود کابوکی](https://app.kabooky.com/downloads/) دریافت کنید و اثر انگشت آن‌ها را با `SHA256SUMS.txt` بررسی کنید. برای مک، چون برنامه Notarized نیست، اولین اجرا را با راست‌کلیک → Open انجام دهید؛ اگر پیام «damaged» دیدید: `xattr -dr com.apple.quarantine "/Applications/Kabooky Desktop.app"`.
+فایل‌ها امضای دیجیتال ندارند؛ ویندوز SmartScreen و macOS Gatekeeper ممکن است هشدار بدهند. فایل‌ها را فقط از صفحهٔ رسمی [دانلود کابوکی](https://app.kabooky.com/downloads/) دریافت کنید و اثر انگشت آن‌ها را با `SHA256SUMS.txt` بررسی کنید. در مک، اگر پیام «Apple could not verify…» دیدید: به **System Settings → Privacy & Security** بروید، در بخش **Security** روی **Open Anyway** بزنید و رمز مک را وارد کنید (یا روی برنامه راست‌کلیک → Open). اگر پیام «damaged» دیدید: `xattr -dr com.apple.quarantine "/Applications/Kabooky Desktop.app"`.
 
 ## صفحهٔ وب دستیار
 
