@@ -9,9 +9,21 @@
 
 کد منبع برنامه و کد کابوکی خصوصی است و در این مخزن قرار ندارد. هیچ کلید API، رمز یا دادهٔ مشتری در این مخزن ذخیره نمی‌شود.
 
-## دریافت
+## نسخهٔ بومی (پیش‌نمایش)
 
-آخرین نسخه: <https://github.com/salarksashani/kabooky-desktop/releases/latest>
+نسخهٔ بازنویسی‌شده با پوستهٔ کاملاً بومی: **C# + WinUI 3** برای ویندوز و **Swift + SwiftUI** برای مک.
+پنل کابوکی داخل WebView2/WKWebView بارگذاری می‌شود و چت، تنظیمات عامل و مجوزها بومی هستند.
+
+- **ویندوز ۱۰/۱۱ (x64، قابل حمل):** [`Kabooky-Desktop-Native-win-x64.zip`](https://github.com/salarksashani/kabooky-desktop/releases/download/native-v0.1.0/Kabooky-Desktop-Native-win-x64.zip) — ZIP را باز کنید و `Kabooky.Desktop.exe` را اجرا کنید (WebView2 Runtime لازم است).
+- **مک Intel (x86_64):** [`Kabooky-Desktop-Native-macos-x86_64.zip`](https://github.com/salarksashani/kabooky-desktop/releases/download/native-v0.1.0/Kabooky-Desktop-Native-macos-x86_64.zip)
+- **مک Apple Silicon (arm64):** به‌زودی به همین Release اضافه می‌شود.
+- **Release:** <https://github.com/salarksashani/kabooky-desktop/releases/tag/native-v0.1.0> · `SHA256SUMS.txt`
+
+این پیش‌نمایش ابزارهای فایل، برنامه‌ها، system info و shell اختیاری را دارد؛ ابزارهای Word/Excel و کنترل صفحه (فاز ۲)، پل WebView و نصب‌کنندهٔ Setup هنوز اضافه نشده‌اند. فایل‌ها امضای رسمی ندارند.
+
+## دریافت نسخهٔ Electron
+
+آخرین نسخهٔ Electron: <https://github.com/salarksashani/kabooky-desktop/releases/latest>
 
 **ویندوز**
 
